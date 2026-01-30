@@ -1,0 +1,30 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.target/           # Directorio de compilación de Rust
+**/*.rs.bk         # Backups de Rust
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Archivos específicos de Rust/Cargo
+Cargo.lock         # ¡IMPORTANTE: Generalmente SÍ se sube, pero si quieres ignorarlo...
+/target/           # Directorio de compilación (alternativa a .target/

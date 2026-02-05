@@ -12,7 +12,14 @@
       {
         "title": "app_tauri",
         "width": 800,
-        "height": 600
+        "height": 600,
+        "visible": true,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "transparent": false,
+        "decorations": true,
+        "skipTaskbar": false
       }
     ],
     "security": {

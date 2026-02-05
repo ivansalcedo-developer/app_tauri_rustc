@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Error - Servidor No Disponible</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        padding: 50px;
+        text-align: center;
+        max-width: 500px;
+      }
+
+      .error-icon {
+        font-size: 80px;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 28px;
+      }
+
+      p {
+        color: #666;
+        margin-bottom: 20px;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .error-details {
+        background: #f5f5f5;
+        border-left: 4px solid #e74c3c;
+        padding: 15px;
+        margin: 20px 0;
+        text-align: left;
+        border-radius: 5px;
+        font-size: 14px;
+        color: #555;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 30px;
+      }
+
+      button {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-retry {
+        background: #667eea;
+        color: white;
+      }
+
+      .btn-retry:hover {
+        background: #5568d3;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .btn-home {
+        background: #95a5a6;
+        color: white;
+      }
+
+      .btn-home:hover {
+        background: #7f8c8d;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(149, 165, 166, 0.4);
+      }
+
+      .status {
+        display: inline-block;
+        background: #e74c3c;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+
+      .retry-counter {
+        font-size: 12px;
+        color: #999;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="error-icon">⚠️</div>
+      <div class="status">SERVIDOR NO DISPONIBLE</div>
+
+      <h1>Error de Conexión</h1>
+      <p>
+        No se puede conectar al servidor. El servicio de videos no está
+        disponible en este momento.
+      </p>
+
+      <div class="error-details">
+        <strong>Detalles del error:</strong>
+        <p id="error-message">Nginx no responde en puerto 8080</p>
+        <p style="margin-top: 10px">
+          <strong>URL:</strong> http://localhost:8080
+        </p>
+      </div>
+
+      <p>Por favor, intenta:</p>
+      <ul style="text-align: left; display: inline-block; margin: 15px 0">
+        <li>Verifica que Nginx esté activo</li>
+        <li>Revisa la conexión de red</li>
+        <li>Intenta recargar la página</li>
+      </ul>
+
+      <div class="button-group">
+        <button class="btn-retry" onclick="retryConnection()">
+          🔄 Reintentar
+        </button>
+        <button class="btn-home" onclick="goHome()">🏠 Ir al Inicio</button>
+      </div>
+
+      <div class="retry-counter">
+        <p>Intentos fallidos: <span id="retry-count">0</span></p>
+      </div>
+    </div>
+
+    <script>
+      let retryCount = localStorage.getItem("retryCount") || 0;
+      document.getElementById("retry-count").textContent = retryCount;
+
+      async function retryConnection() {
+        retryCount++;
+        localStorage.setItem("retryCount", retryCount);
+        document.getElementById("retry-count").textContent = retryCount;
+
+        try {
+          const response = await fetch("http://localhost:8080");
+          if (response.ok) {
+            // Si el servidor responde, redirigir a la página principal
+            window.location.href = "index.html";
+          }
+        } catch (error) {
+          alert(
+            "❌ El servidor sigue sin estar disponible. Intenta más tarde.",
+          );
+        }
+      }
+
+      function goHome() {
+        // Intenta ir a la página principal
+        window.location.href = "index.html";
+      }
+
+      // Verificar automáticamente cada 10 segundos
+      setInterval(async () => {
+        try {
+          const response = await fetch("http://localhost:8080");
+          if (response.ok) {
+            window.location.href = "index.html";
+          }
+        } catch (error) {
+          // Servidor sigue sin responder
+        }
+      }, 10000);
+    </script>
+  </body>
+</html>
